@@ -1,0 +1,274 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — globals.css
+   Dark mode is the default (:root). Overrides activate via [data-theme="light"]
+   on the ThemeContext wrapper div. See ThemeContext.tsx.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Font imports ─────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variable fonts via jsDelivr CDN ─────────────────────────────────────── */
+@font-face {
+  font-family: 'Caveat Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/caveat:vf@latest/latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/bricolage-grotesque:vf@latest/latin-standard-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Outfit Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/outfit:vf@latest/latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DARK MODE  (default — matches SSR, prevents flash)
+   ══════════════════════════════════════════════════════════════════════════════ */
+:root {
+
+  /* ── Backgrounds ─────────────────────────────────────────────────────── */
+  --bgog:             #00000077;      /* dark shade                          */
+  --bg:              #0E0E0E;      /* page canvas                          */
+  --bg-surface:      #18181aba;     /* card / panel surface                 */
+  --bg-raised:       #2a2a28;     /* elevated surface, avatar border      */
+
+  /* ── Foreground / Text ───────────────────────────────────────────────
+     Base warm-white: rgb(255,255,240)  ·  Named solid: #E7E8CA / #FFFFF0
+     Every --fg-* is that same base at a different opacity.
+  ─────────────────────────────────────────────────────────────────── */
+  --fg:              #E7E8CA;
+  --fg-bright:       #FFFFF0;
+  --fg-strong:       rgba(255, 255, 240, 0.80);
+  --fg-muted:        rgba(255, 255, 240, 0.55);
+  --fg-soft:         rgba(255, 255, 240, 0.45);
+  --fg-dim:          rgba(255, 255, 240, 0.40);
+  --fg-faint:        rgba(255, 255, 240, 0.35);
+  --fg-ghost:        rgba(255, 255, 240, 0.28);
+  --fg-whisper:      rgba(255, 255, 240, 0.12);
+  --fg-trace:        rgba(255, 255, 240, 0.08);
+  --fg-air:          rgba(255, 255, 240, 0.06);
+  --fg-vapor:        rgba(255, 255, 240, 0.04);
+
+  /* ── Accent ──────────────────────────────────────────────────────────
+     Dark mode accent: warm yellow  ·  base rgb(239,240,162) = #EFF0A2
+  ─────────────────────────────────────────────────────────────────── */
+  --accent:          #EFF0A2;
+  --accent-alt:      #E7E8CA;
+  --accent-fill:     rgba(239, 240, 162, 0.88);
+  --accent-glow:     rgba(239, 240, 162, 0.12);
+  --accent-tint:     rgba(239, 240, 162, 0.09);
+  --accent-ghost:    rgba(239, 240, 162, 0.06);
+
+  /* ── Borders ───────────────────────────────────────────────────────── */
+  --border:               rgba(255, 255, 240, 0.08);
+  --border-mid:           rgba(255, 255, 240, 0.12);
+  --border-accent:        rgba(239, 240, 162, 0.15);
+  --border-accent-mid:    rgba(239, 240, 162, 0.20);
+  --border-accent-hover:  rgba(239, 240, 162, 0.50);
+
+  /* ── Shadows & Elevation (DARK) ────────────────────────────────────── */
+  --accent-ambient: rgba(239, 240, 162, 0.03); 
+  --shadow-bevel: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -1px 1px rgba(0,0,0,0.4);
+  --shadow-card: 0 4px 12px var(--fg-vapor);
+  --shadow-card-hover: 0 12px 24px var(--fg-trace);
+
+  /* ── Highlight ─────────────────────────────────────────────────────── */
+  --highlight:       #0088FF;
+  --highlight-bg:    rgba(0, 136, 255, 0.15);
+  --highlight-text:  rgba(0, 136, 255, 0.80);
+
+  /* ── Visual FX ─────────────────────────────────────────────────────── */
+  --vignette:        rgba(0, 0, 0, 0.55);
+  --dot-accent:      #EFF0A2;
+
+  /* Sparkle trail colours */
+  --sparkle-1:       #EFF0A2;
+  --sparkle-2:       #E89EF5;
+  --sparkle-3:       #5FC8FF;
+  --sparkle-4:       #CEF0A6;
+  --sparkle-5:       #8FA8FF;
+
+  /* Work card per-project accents — dark variants */
+  --project-1:       #CEF0A6;   /* Ritual */
+  --project-2:       #738EEA;   /* Design System */
+  --project-3:       #FED5D1;   /* AI Dashboard */
+  --project-4:       #70AFFF;   /* E-commerce */
+
+  /* ── Typography ────────────────────────────────────────────────────── */
+  --font-display:    'Bricolage Grotesque Variable', sans-serif;
+  --font-body:       'Outfit Variable', sans-serif;
+  --font-mono:       'JetBrains Mono', monospace;
+  --font-hand:       'Caveat Variable', cursive;
+
+  /* Type scale — fluid */
+  --fs-display:      clamp(2.4rem, 6vw,   4.5rem);
+  --fs-h1:           clamp(2.4rem, 4vw,   3.2rem);
+  --fs-h2:           clamp(2rem,   3.5vw, 3.5rem);
+  --fs-h3:           clamp(1.3rem, 2.5vw, 1.7rem);
+  --fs-lead:         clamp(1.125rem, 1.8vw, 1.5rem);
+  --fs-body:         clamp(1rem,   1.6vw, 1.125rem);
+  --fs-sm:           clamp(0.92rem, 1.6vw, 1.05rem);
+  --fs-xs:           clamp(0.88rem, 1.4vw, 0.97rem);
+  --fs-xxs:          clamp(0.8rem,  1.2vw, 0.95rem);
+
+  /* Fixed utility sizes */
+  --fs-label:        12px;
+  --fs-micro:        10px;
+
+  /* ── Animation ───────────────────────────────────────────────────────  */
+  --ease-expo:       cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in-out:     cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* ── Layout ──────────────────────────────────────────────────────────  */
+  --nav-h:           60px;
+  --radius-card:     20px;
+  --radius-pill:     999px;
+  --radius-sm:       4px;
+  --radius-md:       8px;
+  --radius-lg:       16px;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   LIGHT MODE  (applied by ThemeContext via data-theme="light" on wrapper div)
+   ══════════════════════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+
+  /* ── Backgrounds ─────────────────────────────────────────────────────── */
+  --bgog:            #ffffefce;      /* dark shade                          */
+  --bg:              #fdfdea;
+  --bg-surface:      rgba(0, 0, 0, 0.03);
+  --bg-raised:       rgba(0, 0, 0, 0.06);
+
+  /* ── Foreground / Text ─────────────────────────────────────────────── */
+  --fg:              #1f1f21;
+  --fg-bright:       #0E0E0E;
+  --fg-strong:       rgba(0, 0, 0, 0.80);
+  --fg-muted:        rgba(0, 0, 0, 0.55);
+  --fg-soft:         rgba(0, 0, 0, 0.45);
+  --fg-dim:          rgba(0, 0, 0, 0.40);
+  --fg-faint:        rgba(0, 0, 0, 0.35);
+  --fg-ghost:        rgba(0, 0, 0, 0.28);
+  --fg-whisper:      rgba(0, 0, 0, 0.12);
+  --fg-trace:        rgba(0, 0, 0, 0.08);
+  --fg-air:          rgba(0, 0, 0, 0.03);
+  --fg-vapor:        rgba(0, 0, 0, 0.02);
+
+  /* ── Accent ──────────────────────────────────────────────────────────
+     Light mode accent: electric blue  ·  base rgb(0,89,255) = #0059FF
+  ─────────────────────────────────────────────────────────────────── */
+  --accent:          #0059FF;
+  --accent-alt:      #0088FF;
+  --accent-fill:     rgba(0,  89, 255, 0.80);
+  --accent-glow:     rgba(0,  89, 255, 0.18);
+  --accent-tint:     rgba(0,  89, 255, 0.09);
+  --accent-ghost:    rgba(0,  89, 255, 0.06);
+
+  /* ── Borders ─────────────────────────────────────────────────────────  */
+  --border:               rgba(0, 0, 0, 0.08);
+  --border-mid:           rgba(0, 0, 0, 0.12);
+  --border-accent:        rgba(0,  89, 255, 0.15);
+  --border-accent-mid:    rgba(0,  89, 255, 0.20);
+  --border-accent-hover:  rgba(0,  89, 255, 0.50);
+
+  /* ── Shadows & Elevation (LIGHT) ───────────────────────────────────── */
+  --accent-ambient: rgba(0, 89, 255, 0.04);
+  --shadow-bevel: inset 0 1px 1px rgba(255,255,255,0.6), inset 0 -1px 1px rgba(0,0,0,0.1);
+  --shadow-card: 0 4px 12px var(--border);
+  --shadow-card-hover: 0 12px 24px var(--border-mid);
+
+  /* ── Highlight ─────────────────────────────────────────────────────── */
+  --highlight:       #0088FF;
+  --highlight-bg:    rgba(0, 136, 255, 0.15);
+  --highlight-text:  rgba(0, 136, 255, 0.70);
+
+  /* ── Visual FX ───────────────────────────────────────────────────────  */
+  --vignette:        rgba(231, 232, 202, 0.65);
+  --dot-accent:      #0059FF;
+
+  /* Sparkle trail colours */
+  --sparkle-1:       #B8DF8B;
+  --sparkle-2:       #FF68F4;
+  --sparkle-3:       #EFF0A2;
+  --sparkle-4:       #0059FF;
+  --sparkle-5:       #1B91F1;
+
+  /* Work card per-project accents — light variants */
+  --project-1:       #FF68F4;   /* Ritual */
+  --project-2:       #00A4F7;   /* Design System */
+  --project-3:       #0059FF;   /* AI Dashboard */
+  --project-4:       #36C98A;   /* E-commerce */
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* Selection — accent colour in both modes */
+::selection {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar          { width: 4px; }
+::-webkit-scrollbar-track    { background: var(--bg); }
+::-webkit-scrollbar-thumb    { background: var(--border-mid); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fg-ghost); }
+
+/* Noise grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
