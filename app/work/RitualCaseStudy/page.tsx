@@ -7,8 +7,8 @@ import ArrowIcon from "@/components/ui/ArrowIcon";
 import MagneticButton from "@/components/ui/MagneticButton";
 
 // ─── CONSTANTS ────────────────────────────────────────────────────────────────
-const FIGMA_PROTOTYPE_LINK = "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?page-id=0%3A1&node-id=85-3372&viewport=2249%2C-471%2C0.17&t=WwAo8Za3pXPAyXZh-9&scaling=scale-down&content-scaling=fixed&starting-point-node-id=85%3A3372&show-proto-sidebar=1";
-const FIGMA_FILE_LINK = "https://www.figma.com/design/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=85-3372&t=Mt7HeIRjtXkCg3ar-1";
+const FIGMA_PROTOTYPE_LINK = "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=85-3372&viewport=2821%2C-6226%2C0.34&t=0TaZDARxjUPlXjCe-9&scaling=contain&content-scaling=fixed&starting-point-node-id=85%3A3372&show-proto-sidebar=1&page-id=0%3A1";
+const FIGMA_FILE_LINK = "https://www.figma.com/design/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=879-20704&t=WkqEnp2Vm1KCz878-1";
 
 // ─── SCROLL REVEAL ────────────────────────────────────────────────────────────
 function useScrollReveal(threshold = 0.1) {
@@ -700,7 +700,7 @@ function SolutionsSection() {
       problemText: "Apps reset at midnight — night-shift workers logging at 1 AM lose their streak, even though it's still their active day.",
       solutionTitle: "Custom day reset",
       solutionText: "Users set their own day-end time. A 3 AM log stays on the right date.",
-      protoHref: "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?page-id=0%3A1&node-id=209-7884",
+      protoHref: "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=702-17501&viewport=2821%2C-6226%2C0.34&t=0TaZDARxjUPlXjCe-9&scaling=contain&content-scaling=fixed&starting-point-node-id=702%3A17501&show-proto-sidebar=1&page-id=0%3A1",
     },
     {
       screenImg: isLight ? "/assets/DashboardLight.png" : "/assets/DashboardDark.png",
@@ -708,7 +708,7 @@ function SolutionsSection() {
       problemText: "No back-logging, multi-step flows losing ADHD users mid-log, cluttered dashboards burying the one task users came to do.",
       solutionTitle: "One home screen.",
       solutionText: "Week strip for retroactive logging. One-tap habit cards. Zero ads or pop-ups.",
-      protoHref: "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?page-id=0%3A1&node-id=168-17218",
+      protoHref: "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=168-17218&viewport=2821%2C-6226%2C0.34&t=0TaZDARxjUPlXjCe-9&scaling=contain&content-scaling=fixed&starting-point-node-id=168%3A17218&show-proto-sidebar=1&page-id=0%3A1",
     },
     {
       screenImg: isLight ? "/assets/SyncLight.png" : "/assets/SyncDark.png",
@@ -716,7 +716,7 @@ function SolutionsSection() {
       problemText: "Data stored locally. A reinstall or device switch wipes months of progress — making long-term commitment feel risky.",
       solutionTitle: "iCloud sync & safety",
       solutionText: "Habit history syncs automatically. Sync status visible in settings. Trust is a feature.",
-      protoHref: FIGMA_PROTOTYPE_LINK,
+      protoHref: "https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=879-20704&viewport=2821%2C-6226%2C0.34&t=0TaZDARxjUPlXjCe-9&scaling=contain&content-scaling=fixed&starting-point-node-id=879%3A20704&show-proto-sidebar=1&page-id=0%3A1",
     }
   ];
 
@@ -749,7 +749,7 @@ function SolutionsSection() {
           title="High-Fidelity Solutions" 
           subtext={<><strong style={{ color: "var(--fg)", fontWeight: 500 }}>The fixes.</strong> Swipe to explore the interaction design.</>}
           rightSlot={
-            <MagneticButton href={FIGMA_PROTOTYPE_LINK}>
+            <MagneticButton href={"https://www.figma.com/proto/d1RGq58ymzaaVbmvYlnJfF/Ritual?node-id=85-3372&viewport=2821%2C-6226%2C0.34&t=0TaZDARxjUPlXjCe-9&scaling=contain&content-scaling=fixed&starting-point-node-id=85%3A3372&show-proto-sidebar=1&page-id=0%3A1"}>
               View full prototype <ArrowIcon direction="ne" size={13} color="currentColor" />
             </MagneticButton>
           }
@@ -2111,6 +2111,147 @@ function SideNav({ active, scrollTo }: { active: string; scrollTo: (id: string) 
   );
 }
 
+// ─── FLOATING NEXT PROJECT BUTTON ──────────────────────────────────────────────
+
+function NextProjectCard({ href, title, subtitle, desc, previewUrl }: { href: string; title: string; subtitle: string; desc: string; previewUrl: string }) {
+  const { isLight } = useTheme();
+  const [isHovered, setIsHovered] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsVisible(window.scrollY > 300);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const fluidEase = "cubic-bezier(0.25, 1, 0.35, 1)";
+
+  return (
+    <a
+      href={href}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        position: "fixed",
+        bottom: 32,
+        right: 32,
+        zIndex: 900,
+        width: isHovered ? 300 : 180,
+        height: isHovered ? 380 : 52,
+        borderRadius: isHovered ? 24 : 26,
+        background: isLight ? "rgba(255,255,255,0.6)" : "rgba(20,20,22,0.65)",
+        backdropFilter: "blur(32px) saturate(150%)",
+        WebkitBackdropFilter: "blur(32px) saturate(150%)",
+        border: `1px solid ${isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,240,0.08)"}`,
+        boxShadow: isLight 
+          ? "0 12px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04)" 
+          : "0 16px 40px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05)",
+        textDecoration: "none",
+        transform: isVisible ? (isHovered ? "translateY(-4px)" : "translateY(0)") : "translateY(20px) scale(0.95)",
+        opacity: isVisible ? 1 : 0,
+        pointerEvents: isVisible ? "auto" : "none",
+        transition: `all 0.6s ${fluidEase}`,
+        cursor: "none",
+        overflow: "hidden"
+      }}
+    >
+      {/* ─── COLLAPSED PILL STATE ─── */}
+      <div style={{
+        position: "absolute", inset: 0,
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "0 16px 0 20px",
+        opacity: isHovered ? 0 : 1,
+        transform: isHovered ? "translateX(-16px)" : "translateX(0)",
+        transition: `opacity 0.3s ease, transform 0.5s ${fluidEase}`,
+        pointerEvents: "none"
+      }}>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: 14, fontWeight: 500, color: "var(--fg)" }}>
+          Next Project
+        </span>
+        <div style={{ 
+          width: 28, height: 28, borderRadius: "50%", background: "var(--fg-trace)", 
+          display: "flex", alignItems: "center", justifyContent: "center" 
+        }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      {/* ─── EXPANDED CARD STATE (Live Preview) ─── */}
+      <div style={{
+        position: "absolute", inset: 0,
+        display: "flex", flexDirection: "column",
+        opacity: isHovered ? 1 : 0,
+        pointerEvents: isHovered ? "auto" : "none",
+        transform: isHovered ? "translateY(0)" : "translateY(16px)",
+        transition: `opacity 0.4s ease ${isHovered ? "0.15s" : "0s"}, transform 0.6s ${fluidEase} ${isHovered ? "0.05s" : "0s"}`,
+      }}>
+         {/* Live Iframe Cover */}
+         <div style={{
+           height: 180, width: "100%",
+           position: "relative",
+           overflow: "hidden",
+           borderBottom: "1px solid var(--border)",
+           background: "var(--bg)"
+         }}>
+           <iframe 
+             src={previewUrl}
+             title={`${title} Live Preview`}
+             style={{
+               position: "absolute",
+               top: 0, left: 0,
+               width: "400%", // Render at 4x the width (1200px)
+               height: "400%", // Render at 4x the height (720px)
+               transform: "scale(0.25)", // Scale it down to fit the 300x180 container
+               transformOrigin: "0 0",
+               pointerEvents: "none", // Prevent user from clicking inside the iframe
+               border: "none"
+             }}
+             tabIndex={-1}
+             aria-hidden="true"
+           />
+         </div>
+         
+         {/* Text Content & Footer */}
+         <div style={{ padding: "16px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
+           <h3 style={{ fontFamily: "var(--font-body)", fontSize: 18, fontWeight: 600, color: "var(--fg)", margin: "0 0 4px 0" }}>
+             {title}
+           </h3>
+           <p style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "var(--fg-muted)", margin: "0 0 8px 0" }}>
+             {subtitle}
+           </p>
+           <p style={{ 
+             fontFamily: "var(--font-body)", fontSize: 12, color: "var(--fg-soft)", lineHeight: 1.5, margin: "0", 
+             display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" 
+           }}>
+             {desc}
+           </p>
+           
+           {/* Bottom Action Row */}
+           <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--fg-faint)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Up Next
+              </div>
+              <div style={{
+                background: "var(--fg)", color: "var(--bg)",
+                padding: "6px 10px 6px 16px", borderRadius: 99,
+                display: "flex", alignItems: "center", gap: 8,
+                fontFamily: "var(--font-body)", fontSize: 13, fontWeight: 600
+              }}>
+                View 
+                <div style={{ 
+                  background: "var(--bg)", color: "var(--fg)", borderRadius: "50%", 
+                  width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center" 
+                }}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+              </div>
+           </div>
+         </div>
+      </div>
+    </a>
+  );
+}
+
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
 export default function RitualCaseStudy() {
   const [active, setActive] = useState("intro");
@@ -2156,6 +2297,15 @@ export default function RitualCaseStudy() {
     }}>
       <SideNav active={active} scrollTo={scrollTo} />
       
+      {/* ─── THE NEXT PROJECT HOVER CARD ─── */}
+      <NextProjectCard 
+        href="/work/design-system" 
+        title="Design System" 
+        subtitle="Component Architecture" 
+        desc="Built a scalable, token-based design system from scratch to ensure visual consistency." 
+        previewUrl="/work/design-system" 
+      />
+
       {/* NO padding here. Let the sections stretch 100vw! */}
       <div style={{ width: "100%" }}>
         <HeroSection />

@@ -3,8 +3,9 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { useTheme } from "@/context/ThemeContext";
 
-// ─── 1. RITUAL TOKEN DATA (ORIGINAL & UNTOUCHED) ──────────────────────────────
+// ─── 1. RITUAL TOKEN DATA ─────────────────────────────────────────────────────
 
 const COLOR_PALETTE = {
   "Brand Light": [
@@ -153,19 +154,19 @@ const COMPONENTS = [
       { type: "GPS / Time", variants: 16, desc: "Track · Pause · Surplus" },
     ],
   },
-  { section: "Button",         components: ["Button","FAB","Social button","Toggle","Checkbox"], totalVariants: 420, description: "Primary/secondary, 4 roundness options, 6 social providers, full state coverage.", tags: ["Interaction","Form"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6791-8166&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Badge",          components: ["_Badge base","Badge"],                              totalVariants: 176, description: "sm/md/lg, 8 icon types, 7 semantic colors.", tags: ["Status","Label"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6831-8416&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Avatar",         components: ["Avatar","Avatar label group","Page header"],        totalVariants: 228, description: "xs–2xl with placeholder, initials, and status indicators.", tags: ["Identity"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6831-8418&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Navigation",     components: ["Tab-Item","Bottom-Nav"],                            totalVariants: 6,   description: "Bottom nav supporting all app destinations + FAB.", tags: ["Navigation"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6791-8163&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Segmented Control", components: ["Button_sg","Segmented Control"],                 totalVariants: 16,  description: "2–5 segment tab selectors.", tags: ["Navigation","Control"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6742-6563&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Day and Date",   components: ["Day Selector","Week-Strip","Date-Cell"],            totalVariants: 23,  description: "Scheduling primitives — presets, day cells, week strips.", tags: ["Scheduling"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6682-5489&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Progress Circle",components: [".partial ring","Progress circle"],                  totalVariants: 21,  description: "xs–lg sizes with optional label.", tags: ["Data","Feedback"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6757-7015&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Chart",          components: ["_Chart bar","Bar Chart"],                           totalVariants: 10,  description: "Week/Month/Year bar charts with toggleable labels.", tags: ["Data Viz"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6785-11343&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Insight Cards",  components: ["Insight-Card","Loading"],                           totalVariants: 12,  description: "Resilience, Streak, Avg. completion stat cards.", tags: ["Data","Dashboard"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=6831-8417&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Input Field",    components: ["input-feild","Labeled_Input","Text Area"],          totalVariants: 14,  description: "6 status states: default, hover, focus, error, success, disabled.", tags: ["Form"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=7161-17807&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Miscellaneous",  components: ["Logo","Tooltip","Cursor","Home Indicator"],         totalVariants: 25,  description: "Logos, cursors, onboarding dots, tooltips.", tags: ["Utility"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=7489-9351&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Lists",          components: ["_List_Item","List","Dropdown_list"],                totalVariants: 4,   description: "List items, grouped lists, dropdowns.", tags: ["Navigation","Data"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=7489-24642&t=NJQHxMVmu8IXlUOB-11" },
-  { section: "Shadows",        components: ["_Shadow card"],                                     totalVariants: 7,   description: "Seven elevation levels — documents the shadow scale.", tags: ["Token"], figmaLink: "https://www.figma.com/design/eOcIFzef5kIBQRwANiItre/Habit-Tracker?node-id=7069-16673&t=NJQHxMVmu8IXlUOB-4" },
+  { section: "Button",         components: ["Button","FAB","Social button","Toggle","Checkbox"], totalVariants: 420, description: "Primary/secondary, 4 roundness options, 6 social providers, full state coverage.", tags: ["Interaction","Form"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-13990&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Badge",          components: ["_Badge base","Badge"],                              totalVariants: 176, description: "sm/md/lg, 8 icon types, 7 semantic colors.", tags: ["Status","Label"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-13485&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Avatar",         components: ["Avatar","Avatar label group","Page header"],        totalVariants: 228, description: "xs–2xl with placeholder, initials, and status indicators.", tags: ["Identity"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-12764&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Navigation",     components: ["Tab-Item","Bottom-Nav"],                            totalVariants: 6,   description: "Bottom nav supporting all app destinations + FAB.", tags: ["Navigation"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-15400&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Segmented Control", components: ["Button_sg","Segmented Control"],                 totalVariants: 16,  description: "2–5 segment tab selectors.", tags: ["Navigation","Control"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-15447&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Day and Date",   components: ["Day Selector","Week-Strip","Date-Cell"],            totalVariants: 23,  description: "Scheduling primitives — presets, day cells, week strips.", tags: ["Scheduling"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-15653&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Progress Circle",components: [".partial ring","Progress circle"],                  totalVariants: 21,  description: "xs–lg sizes with optional label.", tags: ["Data","Feedback"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-15810&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Chart",          components: ["_Chart bar","Bar Chart"],                           totalVariants: 10,  description: "Week/Month/Year bar charts with toggleable labels.", tags: ["Data Viz"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-15923&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Insight Cards",  components: ["Insight-Card","Loading"],                           totalVariants: 12,  description: "Resilience, Streak, Avg. completion stat cards.", tags: ["Data","Dashboard"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-16175&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Input Field",    components: ["input-feild","Labeled_Input","Text Area"],          totalVariants: 14,  description: "6 status states: default, hover, focus, error, success, disabled.", tags: ["Form"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-13423&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Utilities",      components: ["Logo","Tooltip","Cursor","Home Indicator"],         totalVariants: 25,  description: "Logos, cursors, onboarding dots, tooltips.", tags: ["Utility"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-16518&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Lists",          components: ["_List_Item","List","Dropdown_list"],                totalVariants: 4,   description: "List items, grouped lists, dropdowns.", tags: ["Navigation","Data"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-15622&t=7lM51h9F18zMF4xQ-11" },
+  { section: "Shadows",        components: ["_Shadow card"],                                     totalVariants: 7,   description: "Seven elevation levels — documents the shadow scale.", tags: ["Token"], figmaLink: "https://www.figma.com/design/MIUKmu2Klol6Sw2B4OcAbC/Ritual-Components?node-id=3-12619&t=7lM51h9F18zMF4xQ-11" },
 ];
 
 // ─── SCROLL REVEAL UTILITY ────────────────────────────────────────────────────
@@ -200,19 +201,6 @@ function Reveal({ children, delay = 0, style }: {
   );
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <span style={{
-      display: "inline-block",
-      fontFamily: "var(--font-body)",
-      fontSize: "var(--fs-h3)", fontWeight: 500,
-      letterSpacing: "0", textTransform: "capitalize",
-      color: "var(--accent)",
-      margin: "16px auto 52px auto",
-    }}>{children}</span>
-  );
-}
-
 // ─── NEW GLASSMORPHIC CARD & COMPONENTS ──────────────────────────────────────
 
 function Card({ 
@@ -235,7 +223,6 @@ function Card({
         boxShadow: "var(--shadow-card)",
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
-        // 1. Silver-bullet fix for WebKit overflow bleed with blur
         WebkitMaskImage: "-webkit-radial-gradient(white, black)",
         overflow: "hidden", 
         ...style,
@@ -266,7 +253,6 @@ function Tag({ label }: { label: string }) {
 function SideNav({ active, scrollTo }: { active: string; scrollTo: (id: string) => void }) {
   const items = ["overview","colors","typography","components"];
   
-  // 1. We use a ref instead of state to avoid triggering re-renders on every scroll pixel
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -279,13 +265,11 @@ function SideNav({ active, scrollTo }: { active: string; scrollTo: (id: string) 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       
-      // Directly mutate the DOM element for zero-latency updates
       progressRef.current.style.height = `${progress}%`;
       ticking = false;
     };
 
     const handleScroll = () => {
-      // 2. requestAnimationFrame ensures we only calculate this once per screen paint (perfect 60fps)
       if (!ticking) {
         window.requestAnimationFrame(updateProgress);
         ticking = true;
@@ -293,7 +277,7 @@ function SideNav({ active, scrollTo }: { active: string; scrollTo: (id: string) 
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    updateProgress(); // Initialize on mount
+    updateProgress(); 
     
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -301,9 +285,7 @@ function SideNav({ active, scrollTo }: { active: string; scrollTo: (id: string) 
   return (
     <nav style={{
       position: "fixed", 
-      // 1. Calculate the top position dynamically based on the navbar offset
       top: "calc(var(--nav-h) + var(--nav-offset, 0px))", 
-      // 2. Add the exact same transition bezier curve used by the navbar so they sync perfectly
       transition: "top 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
       left: 0, bottom: 0, zIndex: 200,
       width: 60, 
@@ -326,10 +308,9 @@ function SideNav({ active, scrollTo }: { active: string; scrollTo: (id: string) 
           ref={progressRef}
           style={{
             width: "100%",
-            height: "0%", // Controlled entirely by the ref now
+            height: "0%", 
             background: "var(--accent)",
             boxShadow: "0 0 8px var(--accent-glow)",
-            // Notice: The CSS transition has been intentionally removed so it tracks instantly
           }} 
         />
       </div>
@@ -405,17 +386,19 @@ function OverviewSection() {
           gap: "clamp(28px, 4.5vw, 64px)",
           alignItems: "center",
         }}>
-          <div style={{ paddingBottom: 12 }}>
+          <div style={{ paddingBottom: 12, overflow: "visible" }}>
             <Reveal delay={60}>
               <h1 style={{
                 fontFamily: "var(--font-display)",
                 fontSize: "clamp(3rem, 5.5vw, 6.5rem)", 
                 fontWeight: 300,
                 lineHeight: 0.92, letterSpacing: "-0.035em", 
-                color: "var(--fg)", margin: "0 0 12px",
+                color: "var(--fg)",
                 background: "linear-gradient(135deg, var(--fg) 0%, var(--fg-muted) 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
+                margin: "0 0 2px", 
+                 paddingBottom: "10px",
               }}>Ritual System.</h1>
               
               <h2 style={{
@@ -778,6 +761,147 @@ function ComponentsSection() {
   );
 }
 
+// ─── FLOATING NEXT PROJECT BUTTON ──────────────────────────────────────────────
+
+function NextProjectCard({ href, title, subtitle, desc, previewUrl }: { href: string; title: string; subtitle: string; desc: string; previewUrl: string }) {
+  const { isLight } = useTheme();
+  const [isHovered, setIsHovered] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsVisible(window.scrollY > 300);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const fluidEase = "cubic-bezier(0.25, 1, 0.35, 1)";
+
+  return (
+    <a
+      href={href}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        position: "fixed",
+        bottom: 32,
+        right: 32,
+        zIndex: 900,
+        width: isHovered ? 300 : 180,
+        height: isHovered ? 380 : 52,
+        borderRadius: isHovered ? 24 : 26,
+        background: isLight ? "rgba(255,255,255,0.6)" : "rgba(20,20,22,0.65)",
+        backdropFilter: "blur(32px) saturate(150%)",
+        WebkitBackdropFilter: "blur(32px) saturate(150%)",
+        border: `1px solid ${isLight ? "rgba(0,0,0,0.08)" : "rgba(255,255,240,0.08)"}`,
+        boxShadow: isLight 
+          ? "0 12px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04)" 
+          : "0 16px 40px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05)",
+        textDecoration: "none",
+        transform: isVisible ? (isHovered ? "translateY(-4px)" : "translateY(0)") : "translateY(20px) scale(0.95)",
+        opacity: isVisible ? 1 : 0,
+        pointerEvents: isVisible ? "auto" : "none",
+        transition: `all 0.6s ${fluidEase}`,
+        cursor: "none",
+        overflow: "hidden"
+      }}
+    >
+      {/* ─── COLLAPSED PILL STATE ─── */}
+      <div style={{
+        position: "absolute", inset: 0,
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "0 16px 0 20px",
+        opacity: isHovered ? 0 : 1,
+        transform: isHovered ? "translateX(-16px)" : "translateX(0)",
+        transition: `opacity 0.3s ease, transform 0.5s ${fluidEase}`,
+        pointerEvents: "none"
+      }}>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: 14, fontWeight: 500, color: "var(--fg)" }}>
+          Next Project
+        </span>
+        <div style={{ 
+          width: 28, height: 28, borderRadius: "50%", background: "var(--fg-trace)", 
+          display: "flex", alignItems: "center", justifyContent: "center" 
+        }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      {/* ─── EXPANDED CARD STATE (Live Preview) ─── */}
+      <div style={{
+        position: "absolute", inset: 0,
+        display: "flex", flexDirection: "column",
+        opacity: isHovered ? 1 : 0,
+        pointerEvents: isHovered ? "auto" : "none",
+        transform: isHovered ? "translateY(0)" : "translateY(16px)",
+        transition: `opacity 0.4s ease ${isHovered ? "0.15s" : "0s"}, transform 0.6s ${fluidEase} ${isHovered ? "0.05s" : "0s"}`,
+      }}>
+         {/* Live Iframe Cover */}
+         <div style={{
+           height: 180, width: "100%",
+           position: "relative",
+           overflow: "hidden",
+           borderBottom: "1px solid var(--border)",
+           background: "var(--bg)"
+         }}>
+           <iframe 
+             src={previewUrl}
+             title={`${title} Live Preview`}
+             style={{
+               position: "absolute",
+               top: 0, left: 0,
+               width: "400%", // Render at 4x the width (1200px)
+               height: "400%", // Render at 4x the height (720px)
+               transform: "scale(0.25)", // Scale it down to fit the 300x180 container
+               transformOrigin: "0 0",
+               pointerEvents: "none", // Prevent user from clicking inside the iframe
+               border: "none"
+             }}
+             tabIndex={-1}
+             aria-hidden="true"
+           />
+         </div>
+         
+         {/* Text Content & Footer */}
+         <div style={{ padding: "16px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
+           <h3 style={{ fontFamily: "var(--font-body)", fontSize: 18, fontWeight: 600, color: "var(--fg)", margin: "0 0 4px 0" }}>
+             {title}
+           </h3>
+           <p style={{ fontFamily: "var(--font-body)", fontSize: 13, color: "var(--fg-muted)", margin: "0 0 8px 0" }}>
+             {subtitle}
+           </p>
+           <p style={{ 
+             fontFamily: "var(--font-body)", fontSize: 12, color: "var(--fg-soft)", lineHeight: 1.5, margin: "0", 
+             display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" 
+           }}>
+             {desc}
+           </p>
+           
+           {/* Bottom Action Row */}
+           <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--fg-faint)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                Up Next
+              </div>
+              <div style={{
+                background: "var(--fg)", color: "var(--bg)",
+                padding: "6px 10px 6px 16px", borderRadius: 99,
+                display: "flex", alignItems: "center", gap: 8,
+                fontFamily: "var(--font-body)", fontSize: 13, fontWeight: 600
+              }}>
+                View 
+                <div style={{ 
+                  background: "var(--bg)", color: "var(--fg)", borderRadius: "50%", 
+                  width: 20, height: 20, display: "flex", alignItems: "center", justifyContent: "center" 
+                }}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+              </div>
+           </div>
+         </div>
+      </div>
+    </a>
+  );
+}
+
 // ─── MAIN PAGE WRAPPER ────────────────────────────────────────────────────────
 
 export default function DesignSystemPage() {
@@ -809,6 +933,15 @@ export default function DesignSystemPage() {
     }}>
       
       <SideNav active={active} scrollTo={scrollTo} />
+      
+      {/* ─── THE NEXT PROJECT HOVER CARD ─── */}
+      <NextProjectCard 
+        href="/work/RitualCaseStudy" 
+        title="Ritual App" 
+        subtitle="iOS UX/UI Design" 
+        desc="Led the end-to-end product design supporting non-standard 24-hour cycles." 
+        previewUrl="/work/RitualCaseStudy" 
+      />
       
       <div style={{ 
           paddingLeft: "calc(60px + clamp(24px, 5vw, 64px))", 

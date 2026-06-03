@@ -19,7 +19,7 @@ export default function ResumePage() {
       {/* ─── PAGE HEADER & DOWNLOAD BUTTON ──────────────────────────── */}
       <div style={{ 
         width: "100%", 
-        maxWidth: 800, 
+        maxWidth: 1000, 
         display: "flex", 
         justifyContent: "space-between", 
         alignItems: "flex-end",
@@ -36,7 +36,7 @@ export default function ResumePage() {
         </h1>
         
         <a 
-          href="/Gursimran_Kaur_Resume.pdf" 
+          href="/Gursimran_Kaur_UX_Resume.pdf" 
           download 
           style={{
             fontFamily: "var(--font-body)",
@@ -60,7 +60,7 @@ export default function ResumePage() {
             e.currentTarget.style.borderColor = "var(--border-mid)";
           }}
         >
-          Download PDF
+          Download Resume
         </a>
       </div>
 
@@ -68,7 +68,7 @@ export default function ResumePage() {
       <article 
         style={{
           width: "100%",
-          maxWidth: 800,
+          maxWidth: 1000,
           background: isLight ? "rgba(255,255,245,0.6)" : "rgba(14,14,16,0.6)",
           border: `1px solid ${isLight ? "rgba(0,0,0,0.06)" : "rgba(255,255,240,0.05)"}`,
           borderRadius: 24,
@@ -94,8 +94,23 @@ export default function ResumePage() {
           </h2>
 
           <article style={{ marginBottom: 32 }}>
-            <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 600, color: "var(--fg-bright)", margin: "0 0 4px 0" }}>
-              Ritual — Habit Tracking App | iOS UX/UI Design
+            <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 600, margin: "0 0 4px 0" }}>
+              <a 
+                href="https://gursimranux.vercel.app/work/RitualCaseStudy" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                style={{ 
+                  color: "var(--fg-bright)", 
+                  textDecoration: "none", 
+                  borderBottom: "1px solid var(--border-mid)", 
+                  paddingBottom: "2px", 
+                  transition: "border-color 0.2s ease" 
+                }} 
+                onMouseEnter={(e) => e.currentTarget.style.borderBottomColor = "var(--accent)"} 
+                onMouseLeave={(e) => e.currentTarget.style.borderBottomColor = "var(--border-mid)"}
+              >
+                Ritual — Habit Tracking App | iOS UX/UI Design ↗
+              </a>
             </h3>
             <p style={{ fontFamily: "var(--font-body)", fontSize: "0.9rem", color: "var(--fg-soft)", margin: "0 0 12px 0" }}>
               Solo UX Designer · Tools: Figma, FigJam, User Research
@@ -110,8 +125,23 @@ export default function ResumePage() {
           </article>
 
           <article style={{ marginBottom: 32 }}>
-            <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 600, color: "var(--fg-bright)", margin: "0 0 4px 0" }}>
-              Ritual Design System | Component Library & Token Architecture
+            <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 600, margin: "0 0 4px 0" }}>
+              <a 
+                href="https://gursimranux.vercel.app/work/design-system" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                style={{ 
+                  color: "var(--fg-bright)", 
+                  textDecoration: "none", 
+                  borderBottom: "1px solid var(--border-mid)", 
+                  paddingBottom: "2px", 
+                  transition: "border-color 0.2s ease" 
+                }} 
+                onMouseEnter={(e) => e.currentTarget.style.borderBottomColor = "var(--accent)"} 
+                onMouseLeave={(e) => e.currentTarget.style.borderBottomColor = "var(--border-mid)"}
+              >
+                Ritual Design System | Component Library & Token Architecture ↗
+              </a>
             </h3>
             <p style={{ fontFamily: "var(--font-body)", fontSize: "0.9rem", color: "var(--fg-soft)", margin: "0 0 12px 0" }}>
               Solo Designer · Tools: Figma, Design Tokens
@@ -122,18 +152,6 @@ export default function ResumePage() {
             </ul>
           </article>
 
-          <article>
-            <h3 style={{ fontFamily: "var(--font-body)", fontSize: "1.15rem", fontWeight: 600, color: "var(--fg-bright)", margin: "0 0 4px 0" }}>
-              CreditWise — Fintech Identity Platform | End-to-End UX Design
-            </h3>
-            <p style={{ fontFamily: "var(--font-body)", fontSize: "0.9rem", color: "var(--fg-soft)", margin: "0 0 12px 0" }}>
-              Capstone Project · Tools: Figma, Competitive Research
-            </p>
-            <ul style={{ listStyleType: "disc", paddingLeft: 24, fontFamily: "var(--font-body)", fontSize: "0.95rem", color: "var(--fg-strong)", lineHeight: 1.7, margin: 0 }}>
-              <li style={{ marginBottom: 8 }}>Identified the core problem — users felt 'blind' to their credit scores due to complex banking jargon — through competitive audits of 3 major banking apps and persona development (Maya & Dave).</li>
-              <li>Designed a 'Contextual Learning' feature placing educational tooltips directly next to financial data points, validated through prototype testing as reducing user confusion in real time.</li>
-            </ul>
-          </article>
         </section>
 
         {/* SKILLS SECTION */}

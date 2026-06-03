@@ -50,19 +50,38 @@ const WORK_ITEMS = [
   {
     id: "w1", num: "01",
     title: "Ritual — Habit Tracking App", subtitle: "UX / Interaction Design",
-    desc: "Reimagined the onboarding flow for a habit tracking app. Reduced time-to-first-transaction by obsessing over micro-copy, progressive disclosure, and zero-friction states.",
+    desc: "Led the end-to-end product design of a habit tracking application, from generative research on analog tracking methods to final high-fidelity screens. Engineered specifically to support non-standard 24-hour cycles and flexible routines.",
     tags: ["Research", "Prototyping", "Motion"],
-    accentLight: "#FF68F4", accentDark: "#CEF0A6",
+    accentLight: "#E539D9", accentDark: "#FF68F4",
     year: "2026", href: "/work/RitualCaseStudy",
   },
   {
     id: "w2", num: "02",
     title: "Design System", subtitle: "Component Architecture",
-    desc: "Built a scalable token-based design system from scratch — spacing, colour, motion, typography. The kind of system where every pixel is intentional and every decision is documented.",
+    desc: "Built a scalable, token-based design system from scratch—encompassing spacing, colour, motion, and typography. Structured as a comprehensive, maintainable architecture to ensure visual consistency and seamless developer handoff.",
     tags: ["Figma", "Tokens", "Documentation"],
-    accentLight: "#00A4F7", accentDark: "#738EEA",
+    accentLight: "#0059FF", accentDark: "#1B91F1",
     year: "2026", href: "/work/design-system",
   }
+  /*
+  {
+    id: "w3", num: "03",
+    title: "AI Dashboard", subtitle: "Product Design",
+    desc: "Designed a real-time analytics dashboard for an AI monitoring product. Dense data, made approachable. The challenge was making complexity feel calm.",
+    tags: ["Data Viz", "Figma", "React"],
+    accentLight: "#0059FF", accentDark: "#738EEA",
+    year: "2026",
+    href: "/work/dumy",
+  },
+  {
+    id: "w4", num: "04",
+    title: "E-commerce App", subtitle: "End-to-end UX",
+    desc: "Full product design for a D2C fashion brand. From discovery through checkout — every screen, every empty state, every hover. Details all the way down.",
+    tags: ["E-commerce", "Branding", "Figma"],
+    accentLight: "#36C98A", accentDark: "#CEF0A6",
+    year: "2026",
+  },
+  */
 ];
 
 const BURST_DURATION    = 800;
@@ -149,9 +168,12 @@ function WorkCard({ item, index }: { item: typeof WORK_ITEMS[number]; index: num
           borderRadius: 24, padding: "40px",
           cursor: "none", willChange: "transform",
           transition: "background 0.3s, border-color 0.3s, transform 0.1s, box-shadow 0.4s ease",
+          
+          /* ─── THE FIX: Added an 8% opacity ambient glow to the resting state ─── */
           boxShadow: hovered 
             ? `inset 0 1px 1px rgba(255,255,255,${isLight ? "0.4" : "0.12"}), 0 30px 60px rgba(0,0,0,0.18), 0 0 0 1px ${activeAccent}33`
-            : `inset 0 1px 1px rgba(255,255,255,${isLight ? "0.3" : "0.08"}), 0 16px 32px rgba(0,0,0,0.08)`,
+            : `inset 0 1px 1px rgba(255,255,255,${isLight ? "0.3" : "0.08"}), 0 16px 32px rgba(0,0,0,0.08), 0 0 40px ${activeAccent}0D`,
+          
           overflow: "hidden",
         }}
       >
@@ -566,14 +588,32 @@ export default function HeroScreen() {
 
         </div>
 
-        <a href="#work" style={{
-          position: "absolute", bottom: "2.5rem", left: "50%", transform: "translateX(-50%)",
-          fontFamily: "var(--font-hand)", fontSize: "1.35rem", color: "var(--fg-ghost)",
-          textDecoration: "none", display: "flex", alignItems: "center", gap: 6,
-          opacity: showBio ? 0.7 : 0, transition: "opacity 1s ease 0.4s", cursor: "none"
-        }}>
-          Scroll <ArrowIcon direction="down" size={12} />
-        </a>
+          <a href="#work" style={{
+            position: "absolute", bottom: "2.5rem", left: "50%", transform: "translateX(-50%)",
+            fontFamily: "var(--font-hand)", fontSize: "1.35rem", color: "var(--fg-ghost)",
+            textDecoration: "none", display: "flex", alignItems: "center", gap: 6,
+            opacity: showBio ? 0.7 : 0, transition: "opacity 1s ease 0.4s", cursor: "none"
+          }}>
+            Scroll 
+            <svg 
+              width="16" 
+              height="16" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="1.8" 
+              strokeLinecap="round" 
+              strokeLinejoin="round"
+              style={{ marginTop: 2 }}
+            >
+              {/* Wavy, hand-drawn stem */}
+              <path d="M11.5 3 C10 10 14 15 12 21.5" />
+              {/* Left sketched arrow head */}
+              <path d="M6 14 C8.5 15.5 10 18.5 12 21.5" />
+              {/* Right sketched arrow head */}
+              <path d="M18 13.5 C15.5 15 13 18 12 21.5" />
+            </svg>
+          </a>
       </section>
 
       {/* ─── MARQUEE STRIP ────────────────────────────────────────────────── */}
