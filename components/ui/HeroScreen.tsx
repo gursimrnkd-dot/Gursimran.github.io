@@ -89,23 +89,6 @@ const SPREAD_MULTIPLIER = 1.1;
 const NAV_HEIGHT        = 60;
 const EASE_EXPO         = "cubic-bezier(0.16, 1, 0.3, 1)";
 
-function AvatarPlaceholder({ isLight }: { isLight: boolean }) {
-  return (
-    <div style={{
-      width: 150, height: 150, borderRadius: "50%",
-      border: `2px solid ${isLight ? "rgba(0,0,0,0.12)" : "#2a2a28"}`,
-      boxShadow: "var(--shadow-bevel), 0 12px 24px rgba(0,0,0,0.15)",
-      overflow: "hidden",
-    }}>
-      <img
-        src="/assets/gursimran-portrait.png"
-        alt="Gursimran"
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-      />
-    </div>
-  );
-}
-
 function useScrollReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -296,7 +279,6 @@ function WorkSection() {
 export default function HeroScreen() {
   const { isLight } = useTheme();
 
-  const [showAvatar, setShowAvatar] = useState(false);
   const [showName,   setShowName]   = useState(false);
   const [showBio,    setShowBio]    = useState(false);
 
@@ -453,10 +435,9 @@ export default function HeroScreen() {
     }
     if (window.scrollY >= 50) {
       phaseRef.current = "idle";
-      setShowAvatar(true); setShowName(true); setShowBio(true);
+      setShowName(true); setShowBio(true);
       spreadRef.current = true;
     } else {
-      at(BURST_DURATION + 100,  () => setShowAvatar(true));
       at(BURST_DURATION + 400,  () => setShowName(true));
       at(BURST_DURATION + 750,  () => { setShowBio(true); spreadRef.current = true; });
     }
@@ -532,15 +513,6 @@ export default function HeroScreen() {
       }}>
         <div ref={parallaxRef} style={{ display: "flex", flexDirection: "column", alignItems: "center", willChange: "transform" }}>
           
-          <div style={{
-            clipPath: showAvatar ? "inset(0% 0% 0% 0% round 50%)" : "inset(50% 50% 50% 50% round 50%)",
-            opacity: showAvatar ? 1 : 0,
-            transition: `clip-path 1.2s ${EASE_EXPO}, opacity 0.6s ease`,
-            marginBottom: 28,
-          }}>
-            <AvatarPlaceholder isLight={isLight} />
-          </div>
-
           <div style={{ marginBottom: 12, overflow: "hidden", padding: "8px 0" }}>
             <h1 style={{
               fontFamily: "var(--font-display)", fontStyle: "italic",
