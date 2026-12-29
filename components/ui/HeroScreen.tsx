@@ -98,7 +98,7 @@ function AvatarPlaceholder({ isLight }: { isLight: boolean }) {
       overflow: "hidden",
     }}>
       <img
-        src={isLight ? "/assets/me-white-bg.png" : "/assets/me-black-bg.png"}
+        src="/assets/gursimran-portrait.png"
         alt="Gursimran"
         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
       />
